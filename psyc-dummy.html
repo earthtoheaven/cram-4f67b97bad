@@ -6,85 +6,111 @@
 <meta name="robots" content="noindex">
 <title>PSYC Final: Dummy Mode</title>
 <style>
-:root{--bg:#0f1115;--card:#181b22;--ink:#eef0f4;--mute:#9aa3b2;--acc:#ffcc4d;--good:#4ade80;--line:#262a33}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text",Segoe UI,sans-serif;padding:0 14px 80px}
-header{position:sticky;top:0;background:var(--bg);padding:14px 0 10px;border-bottom:1px solid var(--line);z-index:5}
-h1{font-size:22px;margin:0 0 4px}
-.sub{color:var(--mute);font-size:14px}
-.bar{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-button{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:15px}
-button.on{background:var(--acc);color:#111;border-color:var(--acc)}
-nav{display:flex;gap:6px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
-nav a{white-space:nowrap;color:var(--ink);text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 11px;font-size:14px}
+:root{--bg:#0b0d12;--card:#141821;--card2:#1a1f2b;--ink:#f2f4f8;--mute:#98a2b3;--acc:#ffd166;--good:#34d399;--bad:#f87171;--line:#232937;--tc:#ffd166}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0 auto;background:radial-gradient(1200px 600px at 10% -10%,#1b2340 0%,transparent 60%),radial-gradient(900px 500px at 110% 10%,#2a1838 0%,transparent 55%),var(--bg);background-attachment:fixed;color:var(--ink);font:17px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",Segoe UI,sans-serif;padding:0 14px 90px;max-width:760px}
+header{position:static;background:rgba(11,13,18,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:14px 14px 6px;border-bottom:1px solid var(--line);z-index:5;margin:0 -14px}
+h1{font-size:24px;margin:0;letter-spacing:-.3px}
+h1 span{background:linear-gradient(90deg,#ffd166,#f472b6,#60a5fa);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mute);font-size:14px;margin-top:2px}
+.prog{height:8px;background:var(--line);border-radius:99px;margin-top:10px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#34d399,#60a5fa);border-radius:99px;transition:width .4s}
+.progtxt{font-size:12px;color:var(--mute);margin-top:4px}
+.bar{display:flex;gap:8px;margin-top:10px}
+.bar button{flex:1;padding:10px 6px}
+button{font:inherit;background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:15px;font-weight:600;cursor:pointer}
+button.on{background:var(--acc);color:#1a1200;border-color:var(--acc)}
+button.big{background:linear-gradient(90deg,#f59e0b,#ec4899);border:0;color:#fff}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 14px;margin:0 -14px;scrollbar-width:none;position:sticky;top:0;z-index:6;background:rgba(11,13,18,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav::-webkit-scrollbar{display:none}
+nav a{white-space:nowrap;color:var(--ink);text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px}
 nav a.done{border-color:var(--good);color:var(--good)}
-section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0}
-h2{font-size:19px;margin:0 0 2px}
-.gist{color:var(--acc);font-size:15px;margin:4px 0 10px}
-.tag{font-size:12px;color:var(--mute)}
-ul{list-style:none;margin:0;padding:0}
-li{padding:9px 0;border-top:1px solid var(--line)}
+nav a.done:after{content:" \2713"}
+section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:16px 0;position:relative;overflow:hidden}
+section.topic{border-top:4px solid var(--tc)}
+.thead{display:flex;align-items:center;gap:10px}
+.icon{font-size:28px;width:46px;height:46px;flex:none;display:grid;place-items:center;border-radius:14px;background:color-mix(in srgb,var(--tc) 18%,transparent)}
+h2{font-size:20px;margin:0;letter-spacing:-.2px}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:var(--tc);background:color-mix(in srgb,var(--tc) 14%,transparent);border-radius:99px;padding:2px 9px;margin-top:3px}
+.gist{background:color-mix(in srgb,var(--tc) 10%,transparent);border-left:3px solid var(--tc);border-radius:8px;padding:10px 12px;font-size:15.5px;margin:12px 0 10px}
+.gist:before{content:"The whole topic in one line: ";font-weight:700;color:var(--tc)}
+ul{list-style:none;margin:0;padding:0;counter-reset:f}
+li{padding:11px 0 11px 36px;border-top:1px solid var(--line);position:relative;counter-increment:f}
 li:first-child{border-top:0}
-.q{font-weight:650}
-.a{color:#cfd5df}
-body.quiz .a{filter:blur(7px);cursor:pointer;transition:filter .15s}
+li:before{content:counter(f);position:absolute;left:0;top:11px;width:24px;height:24px;border-radius:8px;background:var(--card2);color:var(--mute);font-size:12px;font-weight:700;display:grid;place-items:center}
+.q{font-weight:700;color:var(--tc)}
+.a{color:#e3e7ee;margin-top:2px}
+.h{color:#93c5fd;font-size:14px;margin-top:6px;background:rgba(96,165,250,.08);border-radius:8px;padding:6px 9px}
+.h:before{content:"\1F9E0  Trick: ";font-weight:700}
+body.quiz .a{filter:blur(8px);cursor:pointer;transition:filter .15s;user-select:none}
 body.quiz .a.show{filter:none}
-.rules li{padding:7px 0}
-.rules b{color:var(--acc)}
-label.chk{display:flex;align-items:center;gap:8px;margin-top:12px;color:var(--mute);font-size:15px}
-label.chk input{width:20px;height:20px}
-.plan li{padding:6px 0}
-.h{color:#8fd3ff;font-size:14px;margin-top:3px}
-.h:before{content:"Memory trick: ";font-weight:600}
 body.quiz .h{display:none}
-#drill{position:fixed;inset:0;background:var(--bg);z-index:20;display:none;flex-direction:column;padding:18px 16px calc(24px + env(safe-area-inset-bottom))}
+.rulesSec{border-top:4px solid #f472b6}
+.rulesSec .gist{--tc:#f472b6}
+.rulesSec .gist:before{content:""}
+ul.rules li{padding-left:0}
+ul.rules li:before{display:none}
+.rules b{color:#f9a8d4}
+.time{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.time div{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center;font-size:13px;color:var(--mute)}
+.time b{display:block;font-size:17px;color:var(--ink)}
+label.chk{display:flex;align-items:center;gap:10px;margin-top:10px;color:var(--ink);font-size:15px;font-weight:600;background:var(--card2);border-radius:12px;padding:10px 12px}
+label.chk input{width:22px;height:22px;accent-color:var(--good)}
+.drillBtns{display:flex;gap:8px;margin-top:14px}
+.drillBtns button{flex:1;background:var(--tc);color:#111;border:0}
+#drill{position:fixed;inset:0;background:radial-gradient(800px 500px at 50% 0%,#1d2440,transparent 60%),var(--bg);z-index:20;display:none;flex-direction:column;padding:18px 16px calc(24px + env(safe-area-inset-bottom))}
 #drill.open{display:flex}
-#dTop{display:flex;justify-content:space-between;align-items:center;color:var(--mute);font-size:14px}
-#dCard{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;gap:16px}
-#dTopic{color:var(--mute);font-size:13px}
-#dQ{font-size:26px;font-weight:700}
-#dA{font-size:20px;color:#cfd5df}
-#dH{font-size:16px;color:#8fd3ff}
-#dBtns{display:flex;gap:10px}
-#dBtns button{flex:1;padding:16px;font-size:18px;border-radius:14px}
-.miss{background:#3a1d22;border-color:#7a2f3a}
-.got{background:#173322;border-color:#2f7a4a}
-.drillBtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+#dTop{display:flex;justify-content:space-between;align-items:center;color:var(--mute);font-size:14px;gap:10px;max-width:760px;width:100%;margin:0 auto}
+#dBar{flex:1;height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+#dBar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#34d399,#60a5fa);transition:width .3s}
+#dCard{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;gap:18px;padding:10px;max-width:760px;width:100%;margin:0 auto}
+#dTopic{color:var(--mute);font-size:13px;text-transform:uppercase;letter-spacing:1px}
+#dQ{font-size:28px;font-weight:800;line-height:1.25}
+#dA{font-size:20px;color:#e3e7ee;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+#dA:empty{display:none}
+#dH{font-size:16px;color:#93c5fd}
+#dBtns{display:flex;gap:10px;max-width:760px;width:100%;margin:0 auto}
+#dBtns button{flex:1;padding:18px;font-size:18px;border-radius:16px}
+.miss{background:#3b1a20;border-color:#7f2a37;color:#fecaca}
+.got{background:#123222;border-color:#22704a;color:#bbf7d0}
 </style>
 </head>
 <body>
 <header>
-  <h1>PSYC Final: Dummy Mode</h1>
-  <div class="sub">Wed Dec 2, 1 PM. 40 Qs, about 4 per topic. Biggest topics are first.</div>
+  <h1><span>PSYC Final</span>: Dummy Mode</h1>
+  <div class="sub">Wed Dec 2, 1 PM. 40 questions. 10 right = B. 30 right = A.</div>
+  <div class="prog"><i id="progBar"></i></div><div class="progtxt" id="progTxt"></div>
   <div class="bar">
-    <button id="quizBtn">Quiz me (hide answers)</button>
-    <button id="drillAll" class="on">Drill all (flashcards)</button>
-    <button id="resetBtn">Reset checks</button>
+    <button id="quizBtn">🙈 Quiz me</button>
+    <button id="drillAll" class="big">⚡ Drill all</button>
+    <button id="resetBtn">↺ Reset</button>
   </div>
-  <nav id="nav"></nav>
 </header>
+<nav id="nav"></nav>
 
-<section id="rules">
-  <h2>If you blank, use these</h2>
+<section id="rules" class="rulesSec">
+  <h2>🛟 If you blank, use these</h2>
   <div class="gist">They cover a lot of questions even when you don't know the fact.</div>
   <ul class="rules">
     <li><b>1. The prof is a skeptic.</b> If an answer says a famous study "didn't replicate / was flawed / is overhyped," it is usually right. Examples: priming, Bobo doll, Stanford Prison, power posing, IAT, MBTI, astrology, grit, "chemical imbalance."</li>
     <li><b>2. Pick the middle answer, not the extreme one.</b> Nature AND nurture. Personality CAN change, but it's hard. Heritability is about half, not 0% or 100%.</li>
     <li><b>3. Averages describe groups, not individuals.</b> A group difference tells you little about any one person.</li>
     <li><b>4. Myth-buster answers win.</b> Vaccines and Tylenol don't cause autism. Schizophrenia is not split personality. Moderate drinking is not healthy. Most concussions have no blackout.</li>
-    <li><b>5. Time rules:</b> Depression 2 WEEKS. PTSD 1 MONTH. Anxiety (GAD) 6 MONTHS. Schizophrenia 6 MONTHS.</li>
+    <li><b>5. Time rules:</b> memorize these 4 boxes.</li>
   </ul>
+  <div class="time"><div><b>2 wks</b>Depression</div><div><b>1 mo</b>PTSD</div><div><b>6 mo</b>Anxiety (GAD)</div><div><b>6 mo</b>Schizophrenia</div></div>
 </section>
 
 <div id="topics"></div>
 <div id="drill">
-  <div id="dTop"><span id="dCount"></span><button id="dClose">Close</button></div>
+  <div id="dTop"><span id="dCount"></span><div id="dBar"><i id="dBarI"></i></div><button id="dClose">Close</button></div>
   <div id="dCard"><div id="dTopic"></div><div id="dQ"></div><div id="dA"></div><div id="dH"></div></div>
   <div id="dBtns"></div>
 </div>
 
 <section id="plan">
-  <h2>The plan</h2>
+  <h2>🗓️ The plan</h2>
   <ul class="plan">
     <li><b>Tonight (5 min, then SLEEP):</b> read the 5 "if you blank" rules only.</li>
     <li><b>Sleep 7+ hrs.</b> Sleep is when memory locks in (that's literally on this exam). An all-nighter costs more points than it earns.</li>
@@ -96,7 +122,7 @@ body.quiz .h{display:none}
 
 <script>
 const T = [
-{id:"health",t:"Stress & Health",w:"about 4-5 Qs",g:"Health = body + mind + social life. Some short-term stress is good. Long-term stress is never good.",x:[
+{id:"health",c:"#34d399",i:"💪",t:"Stress & Health",w:"about 4-5 Qs",g:"Health = body + mind + social life. Some short-term stress is good. Long-term stress is never good.",x:[
 ["Biopsychosocial model","Health comes from biology + psychology + social life all working together.","Bio + Psycho + Social = 3 legs of a stool. Kick one, you fall."],
 ["Primary vs secondary appraisal","Primary: \"Is this a threat or a challenge?\" Secondary: \"Can I cope with it?\"","1st look at the bear: \"dangerous?\" 2nd look at yourself: \"can I run?\""],
 ["Acute (short) stress","Can be GOOD: sharper focus, faster reactions, short immune boost.","Like a pre-game hype. Short = helpful."],
@@ -114,7 +140,7 @@ const T = [
 ["Selye's GAS","Alarm, Resistance, Exhaustion (\"ARE\").","Your body's GAS tank: Alarm, Resistance, Exhaustion (runs out)."],
 ["Type A personality","The dangerous part for your heart is HOSTILITY.","Type A = Angry is the dangerous part."]
 ]},
-{id:"clin1",t:"Mental Health I (disorders)",w:"about 4-5 Qs",g:"What makes something a disorder, plus depression, anxiety, PTSD and schizophrenia.",x:[
+{id:"clin1",c:"#f87171",i:"🌧️",t:"Mental Health I (disorders)",w:"about 4-5 Qs",g:"What makes something a disorder, plus depression, anxiety, PTSD and schizophrenia.",x:[
 ["The 4 D's of a disorder","Deviance, Distress, Dysfunction, Danger.","4 D's: Different, Distressed, Dysfunctional, Dangerous."],
 ["DSM-5-TR","The diagnosis handbook (American Psychiatric Association, 2022)."],
 ["Fear vs anxiety","Fear = threat happening NOW. Anxiety = worry about the FUTURE.","Fear = a bear in front of you. Anxiety = \"what if there's a bear in the woods?\""],
@@ -132,7 +158,7 @@ const T = [
 ["Where doctors agree least","Depression and GAD. Most agreement: PTSD, autism, dementia."],
 ["Trauma vs PTSD","About 70% of people have a trauma. Most never get PTSD. Most PTSD comes from civilian violence, not combat."]
 ]},
-{id:"clin2",t:"Mental Health II (brain)",w:"about 4 Qs",g:"This lecture was about the BRAIN: who treats what, brain tests, autism, Alzheimer's, head injury.",x:[
+{id:"clin2",c:"#60a5fa",i:"🧠",t:"Mental Health II (brain)",w:"about 4 Qs",g:"This lecture was about the BRAIN: who treats what, brain tests, autism, Alzheimer's, head injury.",x:[
 ["Who prescribes meds","Psychiatrists and neurologists (MDs). Neuropsychologists NEVER. Psychologists only in a few states.","\"MDs Medicate.\""],
 ["Phineas Gage / H.M.","Gage = front of the brain (impulse control). H.M. = hippocampus (memory).","Gage got a rod through his forehead and lost his brakes. H.M. lost his memory."],
 ["Stroop test","Say the ink color, not the word. Tests executive function.","The word RED printed in blue ink. Say \"blue.\""],
@@ -149,7 +175,7 @@ const T = [
 ["Helmets","Stop skull fractures much better than concussions."],
 ["#1 reason people refuse a diagnosis","There's no cure."]
 ]},
-{id:"moral",t:"Moral Psychology",w:"about 4 Qs",g:"We FEEL right/wrong first and make up reasons after (Haidt). Morality has 6 foundations.",x:[
+{id:"moral",c:"#fbbf24",i:"⚖️",t:"Moral Psychology",w:"about 4 Qs",g:"We FEEL right/wrong first and make up reasons after (Haidt). Morality has 6 foundations.",x:[
 ["Moral dumbfounding (Haidt)","You \"know\" something is wrong but can't explain why. The dog, chicken and siblings stories.","Dumbfounded = \"it's just WRONG, ok?!\""],
 ["Elephant and rider","Elephant = emotion (in charge). Rider = reasoning (explains it after).","Elephant = Emotion. Rider = Reasoning. The elephant goes where it wants."],
 ["Baby puppet study (Hamlin, Bloom)","Babies pick the HELPER puppet. Basic morality is there early. Nature + nurture."],
@@ -165,7 +191,7 @@ const T = [
 ["Gilligan","Kohlberg used males and focused on justice. She added an ethic of CARE.","Gilligan = Girls + care."],
 ["Trolley problem","People pull the switch but won't push the man. Up-close harm triggers emotion."]
 ]},
-{id:"personality",t:"Personality",w:"about 4 Qs",g:"Big Five (OCEAN). About half genetic. Pretty stable. Internet tests are junk.",x:[
+{id:"personality",c:"#a78bfa",i:"🎭",t:"Personality",w:"about 4 Qs",g:"Big Five (OCEAN). About half genetic. Pretty stable. Internet tests are junk.",x:[
 ["Personality","Your typical patterns of thinking, feeling and acting."],
 ["Big Five","OCEAN: Openness, Conscientiousness, Extraversion, Agreeableness, Neuroticism. Scored on a 0-100 SPECTRUM.","OCEAN."],
 ["How genetic","40-60%. Growing up in the same house matters surprisingly little.","About half."],
@@ -184,7 +210,7 @@ const T = [
 ["Validity vs reliability","Valid = measures the right thing. Reliable = same result every time.","A scale that's always 5 lbs off is reliable but not valid."],
 ["Trait vs state","Trait = lasting. State = temporary mood/behavior."]
 ]},
-{id:"indiff",t:"IQ, Sex, SES, Politics, Religion",w:"about 4 Qs",g:"Hard to define intelligence, but IQ tests measure it well. Money (SES) predicts almost everything.",x:[
+{id:"indiff",c:"#22d3ee",i:"📊",t:"IQ, Sex, SES, Politics, Religion",w:"about 4 Qs",g:"Hard to define intelligence, but IQ tests measure it well. Money (SES) predicts almost everything.",x:[
 ["Spearman's g (1904)","General intelligence: good at one mental test = good at all.","g = general."],
 ["IQ scale","Average 100, SD 15. 68% score 85-115.","100 plus or minus 15."],
 ["Fluid vs crystallized","Fluid = solving new problems (drops with age). Crystallized = stored knowledge (grows).","Fluid flows to new problems. Crystals are stored facts."],
@@ -203,7 +229,7 @@ const T = [
 ["Politics over time","Education now predicts party better than income. People who switch mostly go conservative."],
 ["Religion","Belong, Believe, Behave. Atheists are the most mistrusted. Benefits only show in countries that value religion.","3 B's."]
 ]},
-{id:"soc1",t:"Social Psych I (influence)",w:"about 4 Qs",g:"Other people bend what we do: conformity, obedience, persuasion. Some famous findings didn't replicate.",x:[
+{id:"soc1",c:"#fb923c",i:"🐑",t:"Social Psych I (influence)",w:"about 4 Qs",g:"Other people bend what we do: conformity, obedience, persuasion. Some famous findings didn't replicate.",x:[
 ["Social psych vs sociology","Social psych = the PERSON in a social situation. Sociology = institutions and societies."],
 ["Replication crisis","2015: only about 40% of studies replicated. 2016: critics said that math was flawed. Prof: \"very real (?)\" crisis.","The prof's \"(?)\" = maybe a crisis, maybe not."],
 ["WEIRD","Western, Educated, Industrialized, Rich, Democratic. Most study subjects.","We Eat Ice-cream Rarely Daily."],
@@ -218,7 +244,7 @@ const T = [
 ["Cognitive dissonance","Paid $1 to lie = liked the boring task MORE than those paid $20.","$1 wasn't enough excuse, so they convinced themselves it was fun."],
 ["Fundamental attribution error","Blaming the person and ignoring the situation."]
 ]},
-{id:"soc2",t:"Social Psych II (relations)",w:"about 3 Qs",g:"Why we like, hurt and help each other, and why some studies are shaky.",x:[
+{id:"soc2",c:"#f472b6",i:"❤️",t:"Social Psych II (relations)",w:"about 3 Qs",g:"Why we like, hurt and help each other, and why some studies are shaky.",x:[
 ["Why we like people","Pretty, Similar, Proximity (nearby). Similarity beats looks. Opposites DON'T attract.","PSP: Pretty, Same, Proximity."],
 ["Mere exposure","We like what's familiar. You like your mirror selfie, friends like your real photo."],
 ["Sternberg love triangle","Intimacy, passion, commitment. All 3 = consummate. Intimacy + commitment = companionate.","Companionate = old married couple."],
@@ -230,7 +256,7 @@ const T = [
 ["Superordinate goal","A shared goal that forces groups to cooperate (like disaster recovery)."],
 ["Bad science","p-hacking, HARKing (changing the hypothesis after), publication bias. Fix = preregistration."]
 ]},
-{id:"ingroup",t:"In-Group vs Out-Group",w:"about 3 Qs",g:"We sort everyone into us vs them. Stereotypes can be shortcuts or harmful.",x:[
+{id:"ingroup",c:"#4ade80",i:"🏟️",t:"In-Group vs Out-Group",w:"about 3 Qs",g:"We sort everyone into us vs them. Stereotypes can be shortcuts or harmful.",x:[
 ["Stereotype / prejudice / discrimination","THINK / FEEL / DO.","Think, Feel, Do."],
 ["Two kinds of stereotype","Psychological = neutral shortcut. Common-use = rigid and harmful."],
 ["When are stereotypes useful","Depends on the cost of being wrong and how much data you have."],
@@ -244,7 +270,7 @@ const T = [
 ["Out-group homogeneity","\"They're all the same.\""],
 ["IAT (implicit bias test)","Low reliability and weak at predicting real behavior."]
 ]},
-{id:"conscious",t:"Consciousness",w:"about 2 Qs",g:"No slides for this one, so lower priority. Know the hard problem and split brain.",x:[
+{id:"conscious",c:"#c084fc",i:"💤",t:"Consciousness",w:"about 2 Qs",g:"No slides for this one, so lower priority. Know the hard problem and split brain.",x:[
 ["Hard problem (Chalmers)","Why brain activity FEELS like anything. Easy problems = what the brain DOES.","Easy = what it DOES. Hard = why it FEELS."],
 ["Qualia","What an experience feels like (the redness of red)."],
 ["Split brain","Left visual field -> right brain -> can't SAY it, but the LEFT hand can pick it.","Crossed wires: left side goes to the right brain."],
@@ -258,9 +284,9 @@ const T = [
 const KEY="psycDummy_v1";
 let done=JSON.parse(localStorage.getItem(KEY)||"{}");
 const nav=document.getElementById("nav"), box=document.getElementById("topics");
-nav.innerHTML='<a href="#rules">Rules</a>'+T.map(s=>`<a href="#${s.id}" id="n_${s.id}">${s.t}</a>`).join("")+'<a href="#plan">Plan</a>';
-box.innerHTML=T.map(s=>`<section id="${s.id}"><h2>${s.t}</h2><div class="tag">${s.w}</div><div class="gist">${s.g}</div><ul>${s.x.map(([q,a,h])=>`<li><div class="q">${q}</div><div class="a">${a}</div>${h?`<div class="h">${h}</div>`:""}</li>`).join("")}</ul><div class="drillBtns"><button data-drill="${s.id}">Drill this topic</button></div><label class="chk"><input type="checkbox" data-id="${s.id}"> I've got this one</label></section>`).join("");
-function paint(){T.forEach(s=>{document.getElementById("n_"+s.id).classList.toggle("done",!!done[s.id]);const c=document.querySelector(`input[data-id="${s.id}"]`);c.checked=!!done[s.id];});}
+nav.innerHTML='<a href="#rules">🛟 Rules</a>'+T.map(s=>`<a href="#${s.id}" id="n_${s.id}">${s.i} ${s.t}</a>`).join("")+'<a href="#plan">Plan</a>';
+box.innerHTML=T.map(s=>`<section id="${s.id}" class="topic" style="--tc:${s.c}"><div class="thead"><div class="icon">${s.i}</div><div><h2>${s.t}</h2><div class="tag">${s.w} on the exam</div></div></div><div class="gist">${s.g}</div><ul>${s.x.map(([q,a,h])=>`<li><div class="q">${q}</div><div class="a">${a}</div>${h?`<div class="h">${h}</div>`:""}</li>`).join("")}</ul><div class="drillBtns"><button data-drill="${s.id}">⚡ Drill this topic (${s.x.length} cards)</button></div><label class="chk"><input type="checkbox" data-id="${s.id}"> I've got this one</label></section>`).join("");
+function paint(){const n=T.filter(s=>done[s.id]).length;document.getElementById("progBar").style.width=(100*n/T.length)+"%";document.getElementById("progTxt").textContent=n+" of "+T.length+" topics locked in";T.forEach(s=>{document.getElementById("n_"+s.id).classList.toggle("done",!!done[s.id]);const c=document.querySelector(`input[data-id="${s.id}"]`);c.checked=!!done[s.id];});}
 document.querySelectorAll("input[data-id]").forEach(c=>c.addEventListener("change",e=>{done[c.dataset.id]=c.checked;localStorage.setItem(KEY,JSON.stringify(done));paint();}));
 document.getElementById("resetBtn").onclick=()=>{done={};localStorage.setItem(KEY,"{}");paint();};
 const qb=document.getElementById("quizBtn");
@@ -273,8 +299,8 @@ const D=id=>document.getElementById(id);
 function startDrill(ids){Q=[];T.filter(s=>ids.includes(s.id)).forEach(s=>s.x.forEach(([q,a,h])=>Q.push({t:s.t,q,a,h})));
   for(let i=Q.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[Q[i],Q[j]]=[Q[j],Q[i]];}
   total=Q.length;got=0;D("drill").classList.add("open");next();}
-function next(){if(!Q.length){D("dTopic").textContent="";D("dQ").textContent="Done. All "+total+" cards locked in.";D("dA").textContent="";D("dH").textContent="";D("dBtns").innerHTML='<button id="dDone">Close</button>';D("dDone").onclick=()=>D("drill").classList.remove("open");D("dCount").textContent="";return;}
-  cur=Q.shift();shown=false;D("dCount").textContent=got+" / "+total+" locked in";D("dTopic").textContent=cur.t;D("dQ").textContent=cur.q;D("dA").textContent="";D("dH").textContent="";
+function next(){if(!Q.length){D("dTopic").textContent="";D("dQ").textContent="🎉 Done. All "+total+" cards locked in.";D("dBarI").style.width="100%";D("dA").textContent="";D("dH").textContent="";D("dBtns").innerHTML='<button id="dDone">Close</button>';D("dDone").onclick=()=>D("drill").classList.remove("open");D("dCount").textContent="";return;}
+  cur=Q.shift();shown=false;D("dCount").textContent=got+" / "+total;D("dBarI").style.width=(100*got/total)+"%";D("dTopic").textContent=cur.t;D("dQ").textContent=cur.q;D("dA").textContent="";D("dH").textContent="";
   D("dBtns").innerHTML='<button id="dShow">Say it out loud, then tap to show</button>';D("dShow").onclick=show;}
 function show(){D("dA").textContent=cur.a;D("dH").textContent=cur.h?("Memory trick: "+cur.h):"";
   D("dBtns").innerHTML='<button class="miss" id="dMiss">Missed it</button><button class="got" id="dGot">Got it</button>';
