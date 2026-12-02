@@ -34,6 +34,22 @@ body.quiz .a.show{filter:none}
 label.chk{display:flex;align-items:center;gap:8px;margin-top:12px;color:var(--mute);font-size:15px}
 label.chk input{width:20px;height:20px}
 .plan li{padding:6px 0}
+.h{color:#8fd3ff;font-size:14px;margin-top:3px}
+.h:before{content:"Memory trick: ";font-weight:600}
+body.quiz .h{display:none}
+#drill{position:fixed;inset:0;background:var(--bg);z-index:20;display:none;flex-direction:column;padding:18px 16px calc(24px + env(safe-area-inset-bottom))}
+#drill.open{display:flex}
+#dTop{display:flex;justify-content:space-between;align-items:center;color:var(--mute);font-size:14px}
+#dCard{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;gap:16px}
+#dTopic{color:var(--mute);font-size:13px}
+#dQ{font-size:26px;font-weight:700}
+#dA{font-size:20px;color:#cfd5df}
+#dH{font-size:16px;color:#8fd3ff}
+#dBtns{display:flex;gap:10px}
+#dBtns button{flex:1;padding:16px;font-size:18px;border-radius:14px}
+.miss{background:#3a1d22;border-color:#7a2f3a}
+.got{background:#173322;border-color:#2f7a4a}
+.drillBtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 </style>
 </head>
 <body>
@@ -42,6 +58,7 @@ label.chk input{width:20px;height:20px}
   <div class="sub">Wed Dec 2, 1 PM. 40 Qs, about 4 per topic. Biggest topics are first.</div>
   <div class="bar">
     <button id="quizBtn">Quiz me (hide answers)</button>
+    <button id="drillAll" class="on">Drill all (flashcards)</button>
     <button id="resetBtn">Reset checks</button>
   </div>
   <nav id="nav"></nav>
@@ -60,13 +77,18 @@ label.chk input{width:20px;height:20px}
 </section>
 
 <div id="topics"></div>
+<div id="drill">
+  <div id="dTop"><span id="dCount"></span><button id="dClose">Close</button></div>
+  <div id="dCard"><div id="dTopic"></div><div id="dQ"></div><div id="dA"></div><div id="dH"></div></div>
+  <div id="dBtns"></div>
+</div>
 
 <section id="plan">
   <h2>The plan</h2>
   <ul class="plan">
-    <li><b>Tonight (60-75 min max, then SLEEP):</b> read the "blank" rules, then go through every topic once with answers showing. Don't take notes. Just read and say each line out loud.</li>
+    <li><b>Tonight (5 min, then SLEEP):</b> read the 5 "if you blank" rules only.</li>
     <li><b>Sleep 7+ hrs.</b> Sleep is when memory locks in (that's literally on this exam). An all-nighter costs more points than it earns.</li>
-    <li><b>Morning (about 90 min):</b> turn on "Quiz me." Go topic by topic. Tap a line only after you guess. Check a topic off when you get about 80% of it.</li>
+    <li><b>Morning, each topic:</b> (1) read it with answers + memory tricks showing, out loud. (2) Tap "Drill this topic": say the answer before you tap, then hit Missed or Got it. Missed cards keep coming back until you get them. (3) Check the box, next topic.</li>
     <li><b>Late morning:</b> do 1 practice round in the full cram app (psyc.html) on your weakest 2 topics.</li>
     <li><b>Before you walk in:</b> re-read the 5 rules and the time rules.</li>
   </ul>
@@ -75,160 +97,160 @@ label.chk input{width:20px;height:20px}
 <script>
 const T = [
 {id:"health",t:"Stress & Health",w:"about 4-5 Qs",g:"Health = body + mind + social life. Some short-term stress is good. Long-term stress is never good.",x:[
-["Biopsychosocial model","Health comes from biology + psychology + social life all working together."],
-["Primary vs secondary appraisal","Primary: \"Is this a threat or a challenge?\" Secondary: \"Can I cope with it?\""],
-["Acute (short) stress","Can be GOOD: sharper focus, faster reactions, short immune boost."],
-["Chronic (long) stress","NEVER good. Allostatic load = the wear and tear it piles up."],
-["SAM axis (fast)","Adrenal MEDULLA sends out adrenaline in seconds. Medulla = Moment."],
-["HPA axis (slow)","Hypothalamus (CRH) -> Pituitary (ACTH) -> Adrenal cortex -> Cortisol. \"Hey Peter, Act Cool.\""],
-["Yerkes-Dodson","Upside-down U: you perform best at MEDIUM arousal. Hard tasks peak at LOWER arousal."],
-["Flow","Challenge matches skill. Too hard = anxiety. Too easy = boredom."],
-["Alcohol","No safe amount. The \"moderate drinking is healthy\" idea was a bias: sick ex-drinkers were counted as non-drinkers."],
-["Smoking","#1 preventable cause of death (about 480,000 a year)."],
-["Exercise","150 min a week moderate + strength 2 days. Works about as well as therapy for depression."],
-["Sleep","Adults 7+ hrs, teens 8-10. Under 6 hrs = about 4x more colds."],
-["MDMA for PTSD","The FDA DECLINED it (Aug 2024)."],
+["Biopsychosocial model","Health comes from biology + psychology + social life all working together.","Bio + Psycho + Social = 3 legs of a stool. Kick one, you fall."],
+["Primary vs secondary appraisal","Primary: \"Is this a threat or a challenge?\" Secondary: \"Can I cope with it?\"","1st look at the bear: \"dangerous?\" 2nd look at yourself: \"can I run?\""],
+["Acute (short) stress","Can be GOOD: sharper focus, faster reactions, short immune boost.","Like a pre-game hype. Short = helpful."],
+["Chronic (long) stress","NEVER good. Allostatic load = the wear and tear it piles up.","Like driving with the parking brake on every day. Wears the car out."],
+["SAM axis (fast)","Adrenal MEDULLA sends out adrenaline in seconds. Medulla = Moment.","Medulla = Moment. Adrenaline = instant jolt."],
+["HPA axis (slow)","Hypothalamus (CRH) -> Pituitary (ACTH) -> Adrenal cortex -> Cortisol. \"Hey Peter, Act Cool.\"","\"Hey Peter, Act Cool\" = Hypothalamus, Pituitary, Adrenal, Cortisol."],
+["Yerkes-Dodson","Upside-down U: you perform best at MEDIUM arousal. Hard tasks peak at LOWER arousal.","Goldilocks: not too chill, not too panicked. Hard test? Stay calmer."],
+["Flow","Challenge matches skill. Too hard = anxiety. Too easy = boredom.","Video game set to the right difficulty."],
+["Alcohol","No safe amount. The \"moderate drinking is healthy\" idea was a bias: sick ex-drinkers were counted as non-drinkers.","The \"healthy drinkers\" only looked healthy because the sick ex-drinkers were counted as non-drinkers."],
+["Smoking","#1 preventable cause of death (about 480,000 a year).","Smoking = #1 killer you can stop."],
+["Exercise","150 min a week moderate + strength 2 days. Works about as well as therapy for depression.","150 = a 30-min walk, 5 days a week."],
+["Sleep","Adults 7+ hrs, teens 8-10. Under 6 hrs = about 4x more colds.","Under 6 hrs = 4x colds. 6 and 4 look alike."],
+["MDMA for PTSD","The FDA DECLINED it (Aug 2024).","FDA said \"nah\" in 2024."],
 ["Do depression/anxiety cause cancer?","No, not most cancers."],
-["Selye's GAS","Alarm, Resistance, Exhaustion (\"ARE\")."],
-["Type A personality","The dangerous part for your heart is HOSTILITY."]
+["Selye's GAS","Alarm, Resistance, Exhaustion (\"ARE\").","Your body's GAS tank: Alarm, Resistance, Exhaustion (runs out)."],
+["Type A personality","The dangerous part for your heart is HOSTILITY.","Type A = Angry is the dangerous part."]
 ]},
 {id:"clin1",t:"Mental Health I (disorders)",w:"about 4-5 Qs",g:"What makes something a disorder, plus depression, anxiety, PTSD and schizophrenia.",x:[
-["The 4 D's of a disorder","Deviance, Distress, Dysfunction, Danger."],
+["The 4 D's of a disorder","Deviance, Distress, Dysfunction, Danger.","4 D's: Different, Distressed, Dysfunctional, Dangerous."],
 ["DSM-5-TR","The diagnosis handbook (American Psychiatric Association, 2022)."],
-["Fear vs anxiety","Fear = threat happening NOW. Anxiety = worry about the FUTURE."],
-["Major depression","5+ symptoms for 2+ WEEKS. Must include sad mood or anhedonia (no pleasure)."],
-["GAD (anxiety)","Worry + 4 symptoms for 6+ MONTHS."],
-["PTSD","Symptoms 1+ MONTH after trauma. Under 1 month = acute stress disorder."],
-["PTSD 4 clusters","\"I AM Alert\": Intrusions, Avoidance, Mood/thinking changes, Arousal."],
-["Psychosis by length","Brief psychotic: under 1 month. Schizophreniform: 1-6 months. Schizophrenia: 6+ months."],
-["Positive vs negative symptoms","Positive = ADDED (hallucinations, delusions). Negative = TAKEN AWAY (motivation, emotion, speech)."],
-["Schizophrenia facts","NOT split personality. About 80% heritable. Cannabis = about 5x the odds. Lives about 15 yrs shorter (heart, smoking)."],
-["PHQ-9 / GAD-7","PHQ-9 screens depression (0-27). GAD-7 screens anxiety (0-21). Cutoffs: 5 mild, 10 moderate, 15 severe."],
-["Best PTSD therapy","CPT (cognitive processing therapy). Gold-standard interview = CAPS-5."],
+["Fear vs anxiety","Fear = threat happening NOW. Anxiety = worry about the FUTURE.","Fear = a bear in front of you. Anxiety = \"what if there's a bear in the woods?\""],
+["Major depression","5+ symptoms for 2+ WEEKS. Must include sad mood or anhedonia (no pleasure).","\"5 for 2\": 5 symptoms, 2 weeks."],
+["GAD (anxiety)","Worry + 4 symptoms for 6+ MONTHS.","\"4 for 6\": 4 symptoms, 6 months. Worriers worry LONG."],
+["PTSD","Symptoms 1+ MONTH after trauma. Under 1 month = acute stress disorder.","PTSD = Past 1 month."],
+["PTSD 4 clusters","\"I AM Alert\": Intrusions, Avoidance, Mood/thinking changes, Arousal.","\"I AM Alert.\""],
+["Psychosis by length","Brief psychotic: under 1 month. Schizophreniform: 1-6 months. Schizophrenia: 6+ months.","Ladder: under 1 month, 1 to 6 months, 6+ months."],
+["Positive vs negative symptoms","Positive = ADDED (hallucinations, delusions). Negative = TAKEN AWAY (motivation, emotion, speech).","Positive = plus sign (something added). Negative = minus sign (something gone)."],
+["Schizophrenia facts","NOT split personality. About 80% heritable. Cannabis = about 5x the odds. Lives about 15 yrs shorter (heart, smoking).","Schizo = \"split from reality,\" NOT split personality."],
+["PHQ-9 / GAD-7","PHQ-9 screens depression (0-27). GAD-7 screens anxiety (0-21). Cutoffs: 5 mild, 10 moderate, 15 severe.","PHQ = depression (P for \"pretty down\"). GAD = anxiety. Both go up in steps of 5."],
+["Best PTSD therapy","CPT (cognitive processing therapy). Gold-standard interview = CAPS-5.","CPT = Cures PTSD Therapy."],
 ["\"Chemical imbalance\"","Depression is NOT simply low serotonin (per lecture)."],
 ["Most common disorder type","Anxiety disorders (about 29% of people in a lifetime)."],
 ["Where doctors agree least","Depression and GAD. Most agreement: PTSD, autism, dementia."],
 ["Trauma vs PTSD","About 70% of people have a trauma. Most never get PTSD. Most PTSD comes from civilian violence, not combat."]
 ]},
 {id:"clin2",t:"Mental Health II (brain)",w:"about 4 Qs",g:"This lecture was about the BRAIN: who treats what, brain tests, autism, Alzheimer's, head injury.",x:[
-["Who prescribes meds","Psychiatrists and neurologists (MDs). Neuropsychologists NEVER. Psychologists only in a few states."],
-["Phineas Gage / H.M.","Gage = front of the brain (impulse control). H.M. = hippocampus (memory)."],
-["Stroop test","Say the ink color, not the word. Tests executive function."],
-["Trail Making A vs B","A = attention/speed. B = executive function."],
-["CT/MRI vs fMRI/EEG","CT and MRI show STRUCTURE. fMRI and EEG show ACTIVITY."],
+["Who prescribes meds","Psychiatrists and neurologists (MDs). Neuropsychologists NEVER. Psychologists only in a few states.","\"MDs Medicate.\""],
+["Phineas Gage / H.M.","Gage = front of the brain (impulse control). H.M. = hippocampus (memory).","Gage got a rod through his forehead and lost his brakes. H.M. lost his memory."],
+["Stroop test","Say the ink color, not the word. Tests executive function.","The word RED printed in blue ink. Say \"blue.\""],
+["Trail Making A vs B","A = attention/speed. B = executive function.","A = Attention. B = Boss brain (executive)."],
+["CT/MRI vs fMRI/EEG","CT and MRI show STRUCTURE. fMRI and EEG show ACTIVITY.","The f in fMRI = function."],
 ["Concussions","Most have NO blackout and show NOTHING on a scan. \"Mild\" isn't always mild (53% still limited at 12 months)."],
 ["Rehab types","Restoration = get the skill back. Compensation = work around it."],
-["Autism basics","One spectrum since DSM-5 (2013). About 80% heritable. 1 in 31 kids. Girls diagnosed later (masking)."],
+["Autism basics","One spectrum since DSM-5 (2013). About 80% heritable. 1 in 31 kids. Girls diagnosed later (masking).","Spectrum = one rainbow, not separate boxes."],
 ["Is autism an epidemic?","No. The rise is mostly better counting."],
 ["Autism myths","Vaccines and Tylenol do NOT cause it. Not bad parenting. No drugs for core traits."],
 ["Who described autism first","Sukhareva (1920s), before Kanner and Asperger."],
-["Dementia vs Alzheimer's","Dementia = a syndrome. Alzheimer's = its most common cause (60-80%)."],
-["Alzheimer's proteins","Amyloid = plaques. Tau = tangles. Brain changes start 15-20+ years before symptoms. 2/3 of patients are women."],
+["Dementia vs Alzheimer's","Dementia = a syndrome. Alzheimer's = its most common cause (60-80%).","Dementia = \"fruit.\" Alzheimer's = \"apple\" (the most common kind)."],
+["Alzheimer's proteins","Amyloid = plaques. Tau = tangles. Brain changes start 15-20+ years before symptoms. 2/3 of patients are women.","Amyloid = plAques. Tau = Tangles."],
 ["Helmets","Stop skull fractures much better than concussions."],
 ["#1 reason people refuse a diagnosis","There's no cure."]
 ]},
 {id:"moral",t:"Moral Psychology",w:"about 4 Qs",g:"We FEEL right/wrong first and make up reasons after (Haidt). Morality has 6 foundations.",x:[
-["Moral dumbfounding (Haidt)","You \"know\" something is wrong but can't explain why. The dog, chicken and siblings stories."],
-["Elephant and rider","Elephant = emotion (in charge). Rider = reasoning (explains it after)."],
+["Moral dumbfounding (Haidt)","You \"know\" something is wrong but can't explain why. The dog, chicken and siblings stories.","Dumbfounded = \"it's just WRONG, ok?!\""],
+["Elephant and rider","Elephant = emotion (in charge). Rider = reasoning (explains it after).","Elephant = Emotion. Rider = Reasoning. The elephant goes where it wants."],
 ["Baby puppet study (Hamlin, Bloom)","Babies pick the HELPER puppet. Basic morality is there early. Nature + nurture."],
-["6 moral foundations","\"Can Friends Leave After Sharing Lunch\": Care, Fairness, Loyalty, Authority, Sanctity, Liberty (added last)."],
-["Emotions that go with them","Care = compassion. Sanctity = disgust. Authority = respect/fear. Fairness = anger/gratitude/guilt."],
-["Liberals","Mostly Care + Fairness."],
-["Conservatives","Use ALL of them about equally (a bit more Authority + Purity)."],
+["6 moral foundations","\"Can Friends Leave After Sharing Lunch\": Care, Fairness, Loyalty, Authority, Sanctity, Liberty (added last).","\"Can Friends Leave After Sharing Lunch?\""],
+["Emotions that go with them","Care = compassion. Sanctity = disgust. Authority = respect/fear. Fairness = anger/gratitude/guilt.","Sanctity = something gross. Care = aww."],
+["Liberals","Mostly Care + Fairness.","Liberals use 2 of the moral buttons."],
+["Conservatives","Use ALL of them about equally (a bit more Authority + Purity).","Conservatives press all the buttons."],
 ["Very religious people","Purity/Sanctity matters MOST."],
-["MFQ-2 (2023)","Fairness splits into Equality + Proportionality. No Liberty."],
+["MFQ-2 (2023)","Fairness splits into Equality + Proportionality. No Liberty.","Fairness split in two: Equal vs Earned."],
 ["Original vs current trigger","Original = crying child. Current = baby seals, cute cartoons."],
 ["Relativism (Haidt)","True as a DESCRIPTION: cultures really do differ on right vs wrong."],
-["Kohlberg","Stages of moral REASONING (Heinz dilemma). Scored by WHY, not the answer."],
-["Gilligan","Kohlberg used males and focused on justice. She added an ethic of CARE."],
+["Kohlberg","Stages of moral REASONING (Heinz dilemma). Scored by WHY, not the answer.","Kohlberg = Kids' reasoning ladder. It's the WHY that counts."],
+["Gilligan","Kohlberg used males and focused on justice. She added an ethic of CARE.","Gilligan = Girls + care."],
 ["Trolley problem","People pull the switch but won't push the man. Up-close harm triggers emotion."]
 ]},
 {id:"personality",t:"Personality",w:"about 4 Qs",g:"Big Five (OCEAN). About half genetic. Pretty stable. Internet tests are junk.",x:[
 ["Personality","Your typical patterns of thinking, feeling and acting."],
-["Big Five","OCEAN: Openness, Conscientiousness, Extraversion, Agreeableness, Neuroticism. Scored on a 0-100 SPECTRUM."],
-["How genetic","40-60%. Growing up in the same house matters surprisingly little."],
+["Big Five","OCEAN: Openness, Conscientiousness, Extraversion, Agreeableness, Neuroticism. Scored on a 0-100 SPECTRUM.","OCEAN."],
+["How genetic","40-60%. Growing up in the same house matters surprisingly little.","About half."],
 ["Is it stable?","Yes. It CAN change but it's hard. With age: nicer, more organized, less anxious."],
-["MBTI / astrology / 16 Personalities","Not valid. Different results on retake, fake either/or boxes, weak at predicting anything."],
-["Grit","Just conscientiousness with a new name."],
-["Openness","Creative, liberal, more likely to believe in UFOs and astrology."],
+["MBTI / astrology / 16 Personalities","Not valid. Different results on retake, fake either/or boxes, weak at predicting anything.","Fun quizzes, not science."],
+["Grit","Just conscientiousness with a new name.","Grit = conscientiousness in a new outfit."],
+["Openness","Creative, liberal, more likely to believe in UFOs and astrology.","Open mind, open to aliens too."],
 ["Extraversion","Happier and more popular, but reward-chasing and can be annoying."],
 ["Conscientiousness","Reliable and on time, but NOT especially popular."],
 ["Agreeableness","Cooperative, but bad at boundaries and less pay growth."],
 ["Neuroticism","Negative emotions. Biggest link to mental health problems."],
-["3 profiles","Self-centered = high E + low A (fades with age). Healthy neurotic = high N + high C. Role model = high everything except N (grows with age, more women)."],
+["3 profiles","Self-centered = high E + low A (fades with age). Healthy neurotic = high N + high C. Role model = high everything except N (grows with age, more women).","Self-centered = loud and mean. Role model = great at everything, not anxious."],
 ["Do traits matter?","They predict death, divorce and career as well as money and IQ do."],
 ["Stats difference vs real difference","19 vs 18.75 can be \"significant\" but mean nothing."],
-["Small vs big standard deviation","Small SD = tall skinny curve. Big SD = flat wide curve."],
-["Validity vs reliability","Valid = measures the right thing. Reliable = same result every time."],
+["Small vs big standard deviation","Small SD = tall skinny curve. Big SD = flat wide curve.","Small SD = people bunched up. Big SD = people spread out."],
+["Validity vs reliability","Valid = measures the right thing. Reliable = same result every time.","A scale that's always 5 lbs off is reliable but not valid."],
 ["Trait vs state","Trait = lasting. State = temporary mood/behavior."]
 ]},
 {id:"indiff",t:"IQ, Sex, SES, Politics, Religion",w:"about 4 Qs",g:"Hard to define intelligence, but IQ tests measure it well. Money (SES) predicts almost everything.",x:[
-["Spearman's g (1904)","General intelligence: good at one mental test = good at all."],
-["IQ scale","Average 100, SD 15. 68% score 85-115."],
-["Fluid vs crystallized","Fluid = solving new problems (drops with age). Crystallized = stored knowledge (grows)."],
-["Flynn effect","IQ scores rose about 3 pts per decade. Proves IQ can change."],
-["What IQ predicts best","School (.56) > job (.53) > income (.23)."],
+["Spearman's g (1904)","General intelligence: good at one mental test = good at all.","g = general."],
+["IQ scale","Average 100, SD 15. 68% score 85-115.","100 plus or minus 15."],
+["Fluid vs crystallized","Fluid = solving new problems (drops with age). Crystallized = stored knowledge (grows).","Fluid flows to new problems. Crystals are stored facts."],
+["Flynn effect","IQ scores rose about 3 pts per decade. Proves IQ can change.","Flynn = Flying up (scores rise)."],
+["What IQ predicts best","School (.56) > job (.53) > income (.23).","School 56, Job 53, Money 23."],
 ["Intellectual disability","IQ around 70 AND trouble with daily life. Both needed."],
 ["Heritability means","How much of the DIFFERENCES in a group are genetic. Not about you. Not \"unchangeable.\""],
 ["Other IQ names","Binet = first test. Gardner = multiple intelligences (weak evidence). Sternberg = 3 kinds."],
 ["Sex differences","Mostly SMALL. Exceptions: interests (things vs people), physical aggression, sexuality, mental health."],
 ["Mental health by sex","Women 2x depression/anxiety. Men 3-4x suicide deaths."],
-["Gender-equality paradox","Differences are BIGGER in rich, equal countries."],
+["Gender-equality paradox","Differences are BIGGER in rich, equal countries.","More freedom = people pick what they actually like, so the gaps get bigger."],
 ["Uber pay gap","Fully explained by speed, location and experience."],
 ["Minority stress","Bisexual people have the MOST stress (rejected by both sides)."],
 ["SES (money/education/job)","Predicts almost everything. Richest live 10-15 yrs longer. Money worry drops IQ about 13 pts."],
-["Personality and politics","Openness -> liberal. Conscientiousness -> conservative."],
+["Personality and politics","Openness -> liberal. Conscientiousness -> conservative.","Open = left. Organized = right."],
 ["Politics over time","Education now predicts party better than income. People who switch mostly go conservative."],
-["Religion","Belong, Believe, Behave. Atheists are the most mistrusted. Benefits only show in countries that value religion."]
+["Religion","Belong, Believe, Behave. Atheists are the most mistrusted. Benefits only show in countries that value religion.","3 B's."]
 ]},
 {id:"soc1",t:"Social Psych I (influence)",w:"about 4 Qs",g:"Other people bend what we do: conformity, obedience, persuasion. Some famous findings didn't replicate.",x:[
 ["Social psych vs sociology","Social psych = the PERSON in a social situation. Sociology = institutions and societies."],
-["Replication crisis","2015: only about 40% of studies replicated. 2016: critics said that math was flawed. Prof: \"very real (?)\" crisis."],
-["WEIRD","Western, Educated, Industrialized, Rich, Democratic. Most study subjects."],
+["Replication crisis","2015: only about 40% of studies replicated. 2016: critics said that math was flawed. Prof: \"very real (?)\" crisis.","The prof's \"(?)\" = maybe a crisis, maybe not."],
+["WEIRD","Western, Educated, Industrialized, Rich, Democratic. Most study subjects.","We Eat Ice-cream Rarely Daily."],
 ["Priming (warm coffee, walking slow)","Did NOT replicate. Only works when the cue is directly related."],
 ["Groupthink (Janis)","A tight group cares more about getting along than thinking clearly."],
-["Asch lines","About 1/3 of answers went with the wrong group. 75% caved at least once. Alone: under 1% errors."],
-["Milgram shocks","Expected 1%. Actually 65% went to max (450V). Everyone hit 300V."],
-["What lowered obedience","Not at Yale, close to the victim, experimenter not in the room, someone else refusing."],
-["Foot-in-the-door","Small ask first, then the big one."],
-["Door-in-the-face","Huge ask gets refused, then the real (smaller) ask."],
+["Asch lines","About 1/3 of answers went with the wrong group. 75% caved at least once. Alone: under 1% errors.","A third, three quarters, under one."],
+["Milgram shocks","Expected 1%. Actually 65% went to max (450V). Everyone hit 300V.","1, 65, 300, 450."],
+["What lowered obedience","Not at Yale, close to the victim, experimenter not in the room, someone else refusing.","Lab moved out of Yale, the victim sitting close, the boss leaving, a buddy refusing."],
+["Foot-in-the-door","Small ask first, then the big one.","Foot in first, then the whole body."],
+["Door-in-the-face","Huge ask gets refused, then the real (smaller) ask.","Door slammed in your face first."],
 ["Self-esteem","Low SE \"causing\" bad outcomes disappeared after controlling for bad life events. Self-esteem push failed."],
-["Cognitive dissonance","Paid $1 to lie = liked the boring task MORE than those paid $20."],
+["Cognitive dissonance","Paid $1 to lie = liked the boring task MORE than those paid $20.","$1 wasn't enough excuse, so they convinced themselves it was fun."],
 ["Fundamental attribution error","Blaming the person and ignoring the situation."]
 ]},
 {id:"soc2",t:"Social Psych II (relations)",w:"about 3 Qs",g:"Why we like, hurt and help each other, and why some studies are shaky.",x:[
-["Why we like people","Pretty, Similar, Proximity (nearby). Similarity beats looks. Opposites DON'T attract."],
+["Why we like people","Pretty, Similar, Proximity (nearby). Similarity beats looks. Opposites DON'T attract.","PSP: Pretty, Same, Proximity."],
 ["Mere exposure","We like what's familiar. You like your mirror selfie, friends like your real photo."],
-["Sternberg love triangle","Intimacy, passion, commitment. All 3 = consummate. Intimacy + commitment = companionate."],
+["Sternberg love triangle","Intimacy, passion, commitment. All 3 = consummate. Intimacy + commitment = companionate.","Companionate = old married couple."],
 ["Aggression","Behavior meant to hurt. Identical twins 1/2 vs fraternal 1/5 also have records."],
-["Prefrontal cortex","The brakes. Murderers 14% LESS ACTIVE. Antisocial men 15% SMALLER."],
+["Prefrontal cortex","The brakes. Murderers 14% LESS ACTIVE. Antisocial men 15% SMALLER.","Activity 14, Size 15: the bigger number goes with the bigger word."],
 ["Bobo doll (Bandura)","The prof thinks it's a dud (hitting a clown made to be hit isn't real violence)."],
-["Why we help","Rewards, Norms (you helped me / help anyone in need), Kin (family)."],
-["Bystander effect","More people = less helping, because of diffusion of responsibility. Kitty Genovese \"38 witnesses\" was exaggerated."],
+["Why we help","Rewards, Norms (you helped me / help anyone in need), Kin (family).","RNK: Reward, Norms, Kin."],
+["Bystander effect","More people = less helping, because of diffusion of responsibility. Kitty Genovese \"38 witnesses\" was exaggerated.","Everyone thinks someone else will call 911."],
 ["Superordinate goal","A shared goal that forces groups to cooperate (like disaster recovery)."],
 ["Bad science","p-hacking, HARKing (changing the hypothesis after), publication bias. Fix = preregistration."]
 ]},
 {id:"ingroup",t:"In-Group vs Out-Group",w:"about 3 Qs",g:"We sort everyone into us vs them. Stereotypes can be shortcuts or harmful.",x:[
-["Stereotype / prejudice / discrimination","THINK / FEEL / DO."],
+["Stereotype / prejudice / discrimination","THINK / FEEL / DO.","Think, Feel, Do."],
 ["Two kinds of stereotype","Psychological = neutral shortcut. Common-use = rigid and harmful."],
 ["When are stereotypes useful","Depends on the cost of being wrong and how much data you have."],
-["Stanford Prison (Zimbardo 1971)","24 college men, planned 2 weeks, stopped after 6 days. Debunked by Le Texier (2019)."],
-["Robbers Cave (Sherif)","Boys' camp, Eagles vs Rattlers. Fixed by superordinate goals."],
-["Minimal groups (Tajfel)","Even random, meaningless groups create bias."],
-["Contact hypothesis (Allport)","Equal-status contact with a shared goal reduces prejudice."],
+["Stanford Prison (Zimbardo 1971)","24 college men, planned 2 weeks, stopped after 6 days. Debunked by Le Texier (2019).","2-4-6: 24 guys, 2 weeks planned, 6 days."],
+["Robbers Cave (Sherif)","Boys' camp, Eagles vs Rattlers. Fixed by superordinate goals.","Sherif = Summer camp."],
+["Minimal groups (Tajfel)","Even random, meaningless groups create bias.","Tajfel = Trivial groups."],
+["Contact hypothesis (Allport)","Equal-status contact with a shared goal reduces prejudice.","Allport = All together."],
 ["Fusion vs internalization","Fusion = you and the group fully merge (soldiers). Internalization = adopt the values but stay you."],
 ["Sports fans' testosterone","Winners go UP (1998). No effect at home with no rival there (2012)."],
-["Oxytocin","Bonding and trust hormone, but can make you MORE hostile to outsiders."],
+["Oxytocin","Bonding and trust hormone, but can make you MORE hostile to outsiders.","Hugs your team, side-eyes the other team."],
 ["Out-group homogeneity","\"They're all the same.\""],
 ["IAT (implicit bias test)","Low reliability and weak at predicting real behavior."]
 ]},
 {id:"conscious",t:"Consciousness",w:"about 2 Qs",g:"No slides for this one, so lower priority. Know the hard problem and split brain.",x:[
-["Hard problem (Chalmers)","Why brain activity FEELS like anything. Easy problems = what the brain DOES."],
+["Hard problem (Chalmers)","Why brain activity FEELS like anything. Easy problems = what the brain DOES.","Easy = what it DOES. Hard = why it FEELS."],
 ["Qualia","What an experience feels like (the redness of red)."],
-["Split brain","Left visual field -> right brain -> can't SAY it, but the LEFT hand can pick it."],
+["Split brain","Left visual field -> right brain -> can't SAY it, but the LEFT hand can pick it.","Crossed wires: left side goes to the right brain."],
 ["Blindsight","Says \"I can't see it\" but still guesses right above chance."],
 ["Global workspace theory","A spotlight that broadcasts info to the whole brain."],
-["REM sleep","Active brain, paralyzed body, vivid dreams. Cycles every about 90 min."],
+["REM sleep","Active brain, paralyzed body, vivid dreams. Cycles every about 90 min.","REM = Rapid Eye Movement, body frozen, brain partying."],
 ["Turing test vs Chinese Room","Turing = behavior only. Chinese Room (Searle) = manipulating symbols isn't understanding."]
 ]}
 ];
@@ -237,7 +259,7 @@ const KEY="psycDummy_v1";
 let done=JSON.parse(localStorage.getItem(KEY)||"{}");
 const nav=document.getElementById("nav"), box=document.getElementById("topics");
 nav.innerHTML='<a href="#rules">Rules</a>'+T.map(s=>`<a href="#${s.id}" id="n_${s.id}">${s.t}</a>`).join("")+'<a href="#plan">Plan</a>';
-box.innerHTML=T.map(s=>`<section id="${s.id}"><h2>${s.t}</h2><div class="tag">${s.w}</div><div class="gist">${s.g}</div><ul>${s.x.map(([q,a])=>`<li><div class="q">${q}</div><div class="a">${a}</div></li>`).join("")}</ul><label class="chk"><input type="checkbox" data-id="${s.id}"> I've got this one</label></section>`).join("");
+box.innerHTML=T.map(s=>`<section id="${s.id}"><h2>${s.t}</h2><div class="tag">${s.w}</div><div class="gist">${s.g}</div><ul>${s.x.map(([q,a,h])=>`<li><div class="q">${q}</div><div class="a">${a}</div>${h?`<div class="h">${h}</div>`:""}</li>`).join("")}</ul><div class="drillBtns"><button data-drill="${s.id}">Drill this topic</button></div><label class="chk"><input type="checkbox" data-id="${s.id}"> I've got this one</label></section>`).join("");
 function paint(){T.forEach(s=>{document.getElementById("n_"+s.id).classList.toggle("done",!!done[s.id]);const c=document.querySelector(`input[data-id="${s.id}"]`);c.checked=!!done[s.id];});}
 document.querySelectorAll("input[data-id]").forEach(c=>c.addEventListener("change",e=>{done[c.dataset.id]=c.checked;localStorage.setItem(KEY,JSON.stringify(done));paint();}));
 document.getElementById("resetBtn").onclick=()=>{done={};localStorage.setItem(KEY,"{}");paint();};
@@ -245,6 +267,21 @@ const qb=document.getElementById("quizBtn");
 qb.onclick=()=>{document.body.classList.toggle("quiz");qb.classList.toggle("on");document.querySelectorAll(".a.show").forEach(a=>a.classList.remove("show"));};
 box.addEventListener("click",e=>{if(e.target.classList.contains("a"))e.target.classList.toggle("show");});
 paint();
+// Drill: one card at a time. Missed cards come back 3 cards later until you get them.
+let Q=[],cur=null,total=0,got=0,shown=false;
+const D=id=>document.getElementById(id);
+function startDrill(ids){Q=[];T.filter(s=>ids.includes(s.id)).forEach(s=>s.x.forEach(([q,a,h])=>Q.push({t:s.t,q,a,h})));
+  for(let i=Q.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[Q[i],Q[j]]=[Q[j],Q[i]];}
+  total=Q.length;got=0;D("drill").classList.add("open");next();}
+function next(){if(!Q.length){D("dTopic").textContent="";D("dQ").textContent="Done. All "+total+" cards locked in.";D("dA").textContent="";D("dH").textContent="";D("dBtns").innerHTML='<button id="dDone">Close</button>';D("dDone").onclick=()=>D("drill").classList.remove("open");D("dCount").textContent="";return;}
+  cur=Q.shift();shown=false;D("dCount").textContent=got+" / "+total+" locked in";D("dTopic").textContent=cur.t;D("dQ").textContent=cur.q;D("dA").textContent="";D("dH").textContent="";
+  D("dBtns").innerHTML='<button id="dShow">Say it out loud, then tap to show</button>';D("dShow").onclick=show;}
+function show(){D("dA").textContent=cur.a;D("dH").textContent=cur.h?("Memory trick: "+cur.h):"";
+  D("dBtns").innerHTML='<button class="miss" id="dMiss">Missed it</button><button class="got" id="dGot">Got it</button>';
+  D("dMiss").onclick=()=>{Q.splice(Math.min(3,Q.length),0,cur);next();};D("dGot").onclick=()=>{got++;next();};}
+D("dClose").onclick=()=>D("drill").classList.remove("open");
+D("drillAll").onclick=()=>startDrill(T.map(s=>s.id));
+box.addEventListener("click",e=>{const b=e.target.closest("[data-drill]");if(b)startDrill([b.dataset.drill]);});
 </script>
 </body>
 </html>
